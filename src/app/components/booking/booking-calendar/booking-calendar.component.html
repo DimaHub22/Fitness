@@ -1,0 +1,52 @@
+<div class="calendar">
+  <!-- Заголовок с навигацией -->
+  <div class="calendar-header">
+    <button class="nav-btn" (click)="prevMonth()" [disabled]="!canGoPrev">
+      <i class="fas fa-chevron-left"></i>
+    </button>
+    <h4 class="month-title">{{ monthNames[currentMonth] }} {{ currentYear }}</h4>
+    <button class="nav-btn" (click)="nextMonth()">
+      <i class="fas fa-chevron-right"></i>
+    </button>
+  </div>
+
+  <!-- Дни недели -->
+  <div class="calendar-weekdays">
+    <span *ngFor="let day of weekDays">{{ day }}</span>
+  </div>
+
+  <!-- Сетка дней -->
+  <div class="calendar-grid">
+    <button
+      *ngFor="let day of calendarDays"
+      class="calendar-day"
+      [class.other-month]="!day.isCurrentMonth"
+      [class.today]="day.isToday"
+      [class.past]="day.isPast"
+      [class.busy]="day.isBusy"
+      [class.selected]="day.isSelected"
+      [disabled]="!day.isCurrentMonth || day.isPast || day.isBusy"
+      (click)="selectDate(day)">
+      {{ day.day }}
+      <span class="day-indicator" *ngIf="day.isBusy && day.isCurrentMonth && !day.isPast">
+            занято
+          </span>
+    </button>
+  </div>
+
+  <!-- Легенда -->
+  <div class="calendar-legend">
+    <div class="legend-item">
+      <span class="legend-dot available"></span>
+      <span>Доступно</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-dot busy"></span>
+      <span>Занято</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-dot selected"></span>
+      <span>Выбрано</span>
+    </div>
+  </div>
+</div>

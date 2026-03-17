@@ -1,0 +1,56 @@
+<!-- src/app/components/services/services.component.html -->
+<section class="section section-dark" id="services">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="section-header center">
+      <div class="section-tag">
+        <i class="fas fa-star"></i>
+        <span>Наши услуги</span>
+      </div>
+      <h2 class="section-title">
+        Всё для вашего <span class="accent">здоровья</span>
+      </h2>
+      <p class="section-subtitle">
+        Полный комплекс услуг премиум-класса в одном месте для достижения любых целей
+      </p>
+    </div>
+
+    <!-- Services Grid -->
+    <div class="services-grid">
+      <div class="service-card"
+           *ngFor="let service of services"
+           [class.active]="activeService === service.id"
+           (mouseenter)="setActive(service.id)"
+           (mouseleave)="clearActive()">
+
+        <!-- Image -->
+        <div class="service-image">
+          <img [src]="service.image" [alt]="service.title" loading="lazy">
+          <div class="service-overlay">
+            <button class="btn-icon">
+              <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div class="service-content">
+          <div class="service-icon">
+            <i [class]="service.icon"></i>
+          </div>
+          <h3 class="service-title">{{ service.title }}</h3>
+          <p class="service-desc">{{ service.description }}</p>
+
+          <!-- Features -->
+          <div class="service-features">
+            <span *ngFor="let feat of service.features" class="feature-tag">
+              {{ feat }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

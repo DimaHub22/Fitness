@@ -1,0 +1,68 @@
+<!-- src/app/components/about/about.component.html -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid">
+
+      <!-- Left: Images -->
+      <div class="about-images">
+        <div class="image-main">
+          <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=700&q=80" alt="BIOМЕХАНИКА интерьер">
+          <div class="image-badge">
+            <div class="badge-content">
+              <span class="badge-number">15+</span>
+              <span class="badge-text">лет на рынке</span>
+            </div>
+          </div>
+        </div>
+        <div class="image-secondary">
+          <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=500&q=80" alt="Тренажёрный зал">
+        </div>
+        <div class="image-tertiary">
+          <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=400&q=80" alt="Кардио зона">
+        </div>
+        <div class="image-accent-box"></div>
+      </div>
+
+      <!-- Right: Content -->
+      <div class="about-content">
+        <div class="section-tag">
+          <i class="fas fa-info-circle"></i>
+          <span>О клубе</span>
+        </div>
+        <h2 class="section-title">
+          Фитнес <span class="accent">нового поколения</span>
+        </h2>
+        <p class="about-lead">
+          BIOМЕХАНИКА — это не просто фитнес-клуб. Это пространство для трансформации тела и духа,
+          где передовые технологии встречаются с индивидуальным подходом.
+        </p>
+        <p class="about-text">
+          Мы создали уникальную экосистему для достижения ваших целей: от похудения и набора мышечной массы
+          до восстановления после травм и повышения качества жизни. Каждая деталь продумана для вашего комфорта.
+        </p>
+
+        <!-- Features Grid -->
+        <div class="about-features">
+          <div class="af-item" *ngFor="let feature of features">
+            <div class="af-icon">
+              <i [class]="feature.icon"></i>
+            </div>
+            <div class="af-content">
+              <h4>{{ feature.title }}</h4>
+              <p>{{ feature.description }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="about-stats">
+          <div class="as-item" *ngFor="let stat of stats">
+            <span class="as-value">{{ stat.value }}<span class="as-suffix">{{ stat.suffix }}</span></span>
+            <span class="as-label">{{ stat.label }}</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>

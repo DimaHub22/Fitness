@@ -1,0 +1,83 @@
+<!-- src/app/components/schedule/schedule.component.html -->
+<section class="section section-dark" id="schedule">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="section-header center">
+      <div class="section-tag">
+        <i class="fas fa-calendar-alt"></i>
+        <span>Расписание</span>
+      </div>
+      <h2 class="section-title">
+        Расписание <span class="accent">тренировок</span>
+      </h2>
+      <p class="section-subtitle">
+        Более 50 групповых занятий в неделю. Выберите день и категорию для просмотра доступных тренировок.
+      </p>
+    </div>
+
+    <!-- Days Tabs -->
+    <div class="schedule-days">
+      <button
+        *ngFor="let day of days"
+        class="day-tab"
+        [class.active]="selectedDay === day.key"
+        (click)="selectDay(day.key)">
+        <span class="day-short">{{ day.short }}</span>
+        <span class="day-full">{{ day.full }}</span>
+      </button>
+    </div>
+
+    <!-- Categories Filter -->
+    <div class="schedule-categories">
+      <button
+        *ngFor="let cat of categories"
+        class="category-btn"
+        [class.active]="selectedCategory === cat.id"
+        (click)="selectCategory(cat.id)">
+        <i [class]="cat.icon"></i>
+        <span>{{ cat.name }}</span>
+      </button>
+    </div>
+
+    <!-- Schedule List -->
+    <div class="schedule-list">
+      <div class="schedule-item" *ngFor="let item of filteredSchedule">
+        <div class="schedule-time">
+          <span class="time">{{ item.time }}</span>
+          <span class="duration">{{ item.duration }}</span>
+        </div>
+
+        <div class="schedule-info">
+          <div class="schedule-category-dot" [style.background]="getCategoryColor(item.category)"></div>
+          <div class="schedule-details">
+            <h4 class="schedule-name">{{ item.name }}</h4>
+            <p class="schedule-meta">
+              <span><i class="fas fa-user"></i> {{ item.trainer }}</span>
+              <span><i class="fas fa-map-marker-alt"></i> {{ item.hall }}</span>
+            </p>
+          </div>
+        </div>
+
+        <button class="btn btn-outline-accent btn-sm schedule-btn">
+          Записаться
+        </button>
+      </div>
+
+      <!-- Empty State -->
+      <div class="schedule-empty" *ngIf="filteredSchedule.length === 0">
+        <i class="fas fa-calendar-times"></i>
+        <p>Нет занятий в выбранной категории</p>
+      </div>
+    </div>
+
+    <!-- Download Button -->
+    <div class="schedule-download">
+      <button class="btn btn-outline">
+        <i class="fas fa-download"></i>
+        Скачать полное расписание PDF
+      </button>
+    </div>
+
+  </div>
+</section>

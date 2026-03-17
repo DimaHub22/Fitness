@@ -1,0 +1,126 @@
+// src/app/components/features/features.component.scss
+
+.features-section {
+  padding: 80px 0;
+  background: var(--bg-secondary);
+  position: relative;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
+
+  &::before {
+    top: 0;
+  }
+
+  &::after {
+    bottom: 0;
+  }
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+
+  @media (max-width: 1100px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.feature-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  text-align: center;
+  position: relative;
+  transition: var(--transition);
+
+  &:hover {
+    border-color: var(--accent-border);
+    transform: translateY(-8px);
+
+    .feature-icon {
+      background: var(--accent);
+
+      i {
+        color: var(--text-dark);
+      }
+    }
+
+    .feature-number {
+      color: var(--accent);
+    }
+  }
+}
+
+.feature-number {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--border);
+  line-height: 1;
+  transition: var(--transition);
+}
+
+.feature-icon {
+  width: 72px;
+  height: 72px;
+  background: var(--accent-soft);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  transition: var(--transition);
+
+  i {
+    font-size: 28px;
+    color: var(--accent);
+    transition: var(--transition);
+  }
+}
+
+.feature-value {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 12px;
+
+  .suffix {
+    font-size: 24px;
+    color: var(--accent);
+  }
+}
+
+.feature-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.feature-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}

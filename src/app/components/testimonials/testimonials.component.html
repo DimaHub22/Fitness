@@ -1,0 +1,99 @@
+<!-- src/app/components/testimonials/testimonials.component.html -->
+<section class="section" id="testimonials">
+  <div class="container">
+    <div class="testimonials-grid">
+
+      <!-- Left: Header & Navigation -->
+      <div class="testimonials-header">
+        <div class="section-tag">
+          <i class="fas fa-comments"></i>
+          <span>Отзывы</span>
+        </div>
+        <h2 class="section-title">
+          Что говорят <span class="accent">наши клиенты</span>
+        </h2>
+        <p class="section-subtitle">
+          Более 2000 довольных клиентов. Читайте реальные истории преображения и результаты наших членов клуба.
+        </p>
+
+        <!-- Navigation -->
+        <div class="testimonials-nav">
+          <button class="nav-btn" (click)="prevSlide()">
+            <i class="fas fa-arrow-left"></i>
+          </button>
+          <button class="nav-btn" (click)="nextSlide()">
+            <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+
+        <!-- Dots -->
+        <div class="testimonials-dots">
+          <button
+            *ngFor="let t of testimonials; let i = index"
+            class="dot"
+            [class.active]="i === currentSlide"
+            (click)="goToSlide(i)">
+          </button>
+        </div>
+
+        <!-- Stats -->
+        <div class="testimonials-stats">
+          <div class="ts-stat">
+            <span class="ts-value">4.9</span>
+            <div class="ts-stars">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+            <span class="ts-label">Средний рейтинг</span>
+          </div>
+          <div class="ts-stat">
+            <span class="ts-value">500+</span>
+            <span class="ts-label">Отзывов на Яндекс</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Testimonial Card -->
+      <div class="testimonials-content">
+        <div
+          class="testimonial-card"
+          *ngFor="let t of testimonials; let i = index"
+          [class.active]="i === currentSlide">
+
+          <!-- Quote Icon -->
+          <div class="quote-icon">
+            <i class="fas fa-quote-left"></i>
+          </div>
+
+          <!-- Rating -->
+          <div class="rating">
+            <i class="fas fa-star" *ngFor="let star of [1,2,3,4,5]"></i>
+          </div>
+
+          <!-- Text -->
+          <p class="testimonial-text">"{{ t.text }}"</p>
+
+          <!-- Result Badge -->
+          <div class="result-badge">
+            <i class="fas fa-trophy"></i>
+            <span>{{ t.result }}</span>
+          </div>
+
+          <!-- Author -->
+          <div class="testimonial-author">
+            <img [src]="t.image" [alt]="t.name">
+            <div class="author-info">
+              <h4>{{ t.name }}</h4>
+              <span>{{ t.role }}</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

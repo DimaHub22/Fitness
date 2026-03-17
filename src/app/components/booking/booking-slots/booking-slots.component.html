@@ -1,0 +1,37 @@
+<div class="slots-container">
+  <div class="slots-header">
+    <h4>
+      <i class="fas fa-clock"></i>
+      Доступное время на {{ formatDate(selectedDate) }}
+    </h4>
+    <span class="available-count">
+          {{ availableCount }} {{ getSlotWord(availableCount) }}
+        </span>
+  </div>
+
+  <div class="slots-grid">
+    <button
+      *ngFor="let slot of slots"
+      class="slot"
+      [class.unavailable]="!slot.available"
+      [class.selected]="selectedTime === slot.time"
+      [disabled]="!slot.available"
+      (click)="selectSlot(slot)">
+      <span class="slot-time">{{ slot.time }}</span>
+      <span class="slot-status">
+            <ng-container *ngIf="slot.available">
+              <i class="fas fa-check"></i> свободно
+            </ng-container>
+            <ng-container *ngIf="!slot.available">
+              <i class="fas fa-times"></i> занято
+            </ng-container>
+          </span>
+    </button>
+  </div>
+
+  <!-- Информация о длительности -->
+  <div class="duration-info" *ngIf="duration">
+    <i class="fas fa-info-circle"></i>
+    <span>Длительность тренировки: <strong>{{ duration }} минут</strong></span>
+  </div>
+</div>

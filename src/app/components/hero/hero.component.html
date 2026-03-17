@@ -1,0 +1,332 @@
+<!-- src/app/components/hero/hero.component.html -->
+<section class="hero" id="home">
+
+  <!-- Slideshow Background -->
+  <div class="hero-slideshow">
+    <div
+      class="slide"
+      *ngFor="let slide of slides; let i = index"
+      [class.active]="i === currentSlide">
+      <img [src]="slide.image" [alt]="slide.title" loading="eager">
+    </div>
+    <div class="hero-overlay"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="hero-content">
+    <div class="container">
+      <div class="hero-grid">
+
+        <!-- Left: Text Content -->
+        <div class="hero-text">
+          <div class="hero-badge">
+            <i class="fas fa-star"></i>
+            <span>Фитнес нового поколения</span>
+          </div>
+
+          <!-- SVG Логотип вместо текста -->
+          <div class="hero-logo">
+            <svg viewBox="30 332 660 240" fill="currentColor" class="logo-svg">
+              <!-- Текст БИОМЕХАНИКА -->
+              <g class="logo-text">
+                <path d="M337.031,396.758c0-4.77-3.378-5.14-4.414-5.14h-14.442V510.43h15.251c1.346,0,3.605-0.689,3.605-5.302v-49.414c0-1.572-0.142-3.621-1.193-4.865c0.702-1.017,1.193-2.547,1.193-4.839V396.758z M329.82,456.604v45.613c0,0.49-0.039,0.808-0.078,1.005h-4.357v-48.189h3.754C329.427,455.033,329.82,455.033,329.82,456.604z M329.82,398.826v46.618c0,0.398-0.033,2.38-0.682,2.38h-3.754v-48.998H329.82z"/>
+                <rect x="349.877" y="391.617" width="7.21" height="118.813"/>
+                <path d="M381.222,391.617h-4.044c-2.705,0-7.244,1.13-7.244,8.699V501.57c0,7.323,3.06,8.86,5.627,8.86h7.279c2.567,0,5.626-1.537,5.626-8.86V400.316C388.466,392.748,383.927,391.617,381.222,391.617z M381.256,400.316v99.232c0,2.524-0.479,3.674-0.924,3.674h-2.265c-0.445,0-0.924-1.15-0.924-3.674v-99.232c0-0.849,0.102-1.289,0.172-1.49h3.767C381.154,399.027,381.256,399.467,381.256,400.316z"/>
+                <path d="M413.359,510.204l-5.481-64.857v64.857h-3.986V391.618h3.986l7.723,96.248l7.64-96.248h3.986v118.586h-3.986v-64.857l-5.481,64.857H413.359z"/>
+                <path d="M457.29,391.618v3.986h-9.467v53.729h9.467v3.987h-9.467v52.898h9.467v3.986h-13.454V391.618H457.29z"/>
+                <path d="M485.11,443.604l7.142-51.986h3.986l-8.471,58.795l8.471,59.792h-3.986l-7.142-51.237l-7.225,51.237h-3.986l8.471-59.792l-8.471-58.795h3.986L485.11,443.604z"/>
+                <path d="M536.348,510.204h-3.987l-2.823-39.446h-8.886l-3.321,39.446h-4.485l10.962-118.586h2.99L536.348,510.204z M529.206,466.772l-3.737-52.152l-4.401,52.152H529.206z"/>
+                <path d="M552.958,391.618h3.986v57.715h7.973v-57.715h3.986v118.586h-3.986V453.32h-7.973v56.884h-3.986V391.618z"/>
+                <path d="M602.95,510.204h-3.987v-78.808l-9.467,78.808h-3.986V391.618h3.986v87.611l9.467-87.611h3.987V510.204z"/>
+                <path d="M619.559,391.618h3.986v57.715l7.973-57.715h3.986l-8.471,58.795l8.471,59.792h-3.986l-7.973-56.884v56.884h-3.986V391.618z"/>
+                <path d="M675.613,510.204h-3.987l-2.823-39.446h-8.886l-3.322,39.446h-4.484l10.961-118.586h2.99L675.613,510.204z M668.472,466.772l-3.737-52.152l-4.401,52.152H668.472z"/>
+              </g>
+              <!-- Шестерёнка -->
+              <g class="logo-gear">
+                <path d="M273.246,463.768l15.267-14.247l-15.228-13.051l11.028-17.642l-18.172-8.717l6.25-19.312l-19.873-4.21l1.053-20.327l-20.477,1.076l-4.307-20.092l-19.327,6.329l-9.262-18.125l-16.961,11.057l-13.667-15.179l-13.643,15.123l-17.048-11.085l-9.306,18.196l-19.442-6.313l-4.262,19.922l-20.3-1.072l1.032,20.43l-19.849,4.027l6.2,19.583l-18.105,9.002l11.01,17.258l-15.175,13.123l15.116,14.175l-11.245,16.56l18.418,9.872l-6.217,19.673l19.814,4.053l-0.92,20.485l20.492-1.22l5.316,20.67l18.37-6.908l10.369,18.408l15.866-11.349l13.506,15.047l13.727-15.093l16.965,11.069l9.431-18.258l19.686,6.182l4.012-19.808l20.493,0.882l-1.241-20.176l19.746-3.975l-6.138-19.629l18.058-8.944L273.246,463.768z M270.055,508.432l-19.322,3.889l1.214,19.744l-20.03-0.862l-3.92,19.353l-19.22-6.035l-9.209,17.829l-16.578-10.816l-13.416,14.751l-13.25-14.762l-15.543,11.118l-10.14-18.003l-17.934,6.744l-5.185-20.161l-19.974,1.19l0.899-20.022l-19.359-3.96l6.064-19.188l-17.969-9.632l10.985-16.176L53.39,449.577l14.838-12.832L57.46,419.866l17.689-8.795l-6.06-19.139l19.401-3.936l-1.01-19.981l19.837,1.047l4.165-19.469l19,6.17l9.094-17.782l16.659,10.832l13.333-14.779l13.358,14.837l16.573-10.804l9.051,17.712l18.885-6.184l4.209,19.634l20.012-1.051l-1.029,19.863l19.419,4.113l-6.119,18.905l17.773,8.526l-10.781,17.246l14.874,12.746l-14.884,13.89l10.786,17.04l-17.642,8.738L270.055,508.432z"/>
+                <path d="M257.939,402.479c0-3.172-2.571-5.743-5.743-5.743c-0.779,0-1.52,0.159-2.198,0.44c-3.559-5.379-7.682-10.441-12.347-15.106c-16.832-16.831-38.798-26.658-62.365-28.03c-0.361-2.825-2.768-5.01-5.691-5.01c-2.921,0-5.328,2.183-5.69,5.005c-23.593,1.358-45.585,11.187-62.432,28.034c-4.665,4.665-8.789,9.727-12.347,15.106c-0.677-0.281-1.419-0.44-2.198-0.44c-3.172,0-5.743,2.571-5.743,5.743c0,1.849,0.878,3.49,2.236,4.54c-6.639,13.224-10.151,27.912-10.151,43.14c0,15.241,3.518,29.941,10.168,43.174c-1.367,1.05-2.252,2.696-2.252,4.553c0,3.172,2.571,5.743,5.743,5.743c0.789,0,1.54-0.159,2.224-0.447c3.553,5.364,7.668,10.413,12.322,15.067c16.837,16.837,38.812,26.664,62.389,28.032c0.334,2.853,2.757,5.068,5.7,5.068c2.943,0,5.365-2.215,5.7-5.068c23.577-1.367,45.552-11.195,62.389-28.032c4.65-4.65,8.762-9.694,12.313-15.053c0.691,0.294,1.451,0.458,2.249,0.458c3.172,0,5.743-2.571,5.743-5.743c0-1.866-0.894-3.52-2.273-4.569c6.653-13.236,10.172-27.939,10.172-43.183c0-15.228-3.512-29.916-10.151-43.14C257.061,405.969,257.939,404.328,257.939,402.479z M210.026,433.326l-0.023,33.824c-0.736,0.098-1.434,0.311-2.079,0.619l-34.343-59.533c0.598-0.415,1.125-0.923,1.568-1.499l29.321,16.956c-0.346,0.829-0.538,1.739-0.538,2.693C203.932,429.945,206.589,432.878,210.026,433.326z M205.384,422.128l-29.321-16.956c0.272-0.652,0.445-1.355,0.508-2.089h69.916c0.064,0.613,0.228,1.195,0.469,1.735l-30.285,17.549c-1.267-1.804-3.36-2.986-5.732-2.986C208.672,419.38,206.664,420.46,205.384,422.128z M211.839,433.327c3.442-0.443,6.104-3.378,6.104-6.941c0-1.065-0.244-2.07-0.669-2.973l30.289-17.551c0.352,0.481,0.776,0.904,1.258,1.256l-34.985,60.596c-0.629-0.287-1.308-0.483-2.02-0.572L211.839,433.327z M170.199,360.483c2.528-0.264,4.568-2.168,5.037-4.629c30.547,1.819,57.229,18.214,73.173,42.313c-1.055,0.928-1.769,2.233-1.923,3.708H176.57c-0.29-3.386-2.985-6.081-6.371-6.371V360.483z M172.531,408.833l34.352,59.547c-1.618,1.152-2.726,2.971-2.918,5.058h-68.772c-0.194-2.116-1.329-3.958-2.983-5.107l34.394-59.525c0.908,0.43,1.92,0.678,2.992,0.678C170.645,409.484,171.637,409.247,172.531,408.833z M129.121,433.27c3.442-0.443,6.104-3.378,6.104-6.941c0-0.951-0.191-1.857-0.535-2.684l29.345-16.915c0.431,0.563,0.944,1.06,1.524,1.47l-34.4,59.535c-0.641-0.297-1.333-0.501-2.062-0.592L129.121,433.27z M128.22,419.323c-2.375,0-4.471,1.185-5.738,2.994L92.173,404.81c0.24-0.538,0.402-1.118,0.465-1.728h69.982c0.063,0.731,0.235,1.43,0.504,2.08l-29.345,16.916C132.499,420.406,130.488,419.323,128.22,419.323z M163.954,355.85c0.468,2.463,2.508,4.369,5.037,4.633v35.021c-3.386,0.29-6.081,2.985-6.371,6.371H92.638c-0.154-1.474-0.868-2.78-1.923-3.708C106.67,374.051,133.379,357.649,163.954,355.85z M91.566,405.855l30.314,17.509c-0.422,0.901-0.665,1.903-0.665,2.965c0,3.56,2.657,6.492,6.095,6.94l-0.024,33.881c-0.702,0.094-1.37,0.29-1.99,0.576l-34.992-60.608C90.787,406.765,91.213,406.339,91.566,405.855z M86.928,492.143c-0.643,0-1.259,0.11-1.836,0.305c-6.4-12.731-10.01-27.096-10.01-42.29c0-15.178,3.603-29.529,9.99-42.25c0.583,0.199,1.205,0.312,1.855,0.312c0.831,0,1.618-0.18,2.331-0.497l34.985,60.597c-1.829,1.264-3.03,3.373-3.03,5.765c0,1.055,0.24,2.051,0.657,2.948l-30.294,17.49C90.534,493.084,88.842,492.143,86.928,492.143z M163.942,544.468c-30.558-1.802-57.254-18.191-73.209-42.289c1.186-1.052,1.937-2.583,1.937-4.293c0-0.824-0.177-1.606-0.49-2.315l30.29-17.488c1.266,1.817,3.367,3.008,5.749,3.008c1.076,0,2.092-0.25,3.003-0.684l34.964,60.559C165.047,541.797,164.232,543.037,163.942,544.468z M168.925,539.9c-0.597,0.066-1.166,0.225-1.694,0.46l-34.965-60.562c0.569-0.404,1.072-0.89,1.498-1.441l29.298,16.942c-0.346,0.829-0.538,1.739-0.538,2.693c0,3.665,2.816,6.668,6.401,6.975V539.9z M169.529,490.987c-2.265,0-4.273,1.08-5.554,2.747l-29.294-16.94c0.281-0.669,0.456-1.393,0.516-2.149h68.763c0.06,0.759,0.236,1.484,0.518,2.156l-29.39,16.941C173.808,492.07,171.798,490.987,169.529,490.987z M170.133,539.892v-34.924c3.586-0.307,6.402-3.31,6.402-6.975c0-0.951-0.191-1.857-0.535-2.684l29.398-16.946c0.419,0.541,0.913,1.019,1.47,1.418l-34.975,60.579C171.345,540.117,170.755,539.953,170.133,539.892z M175.182,544.468c-0.29-1.431-1.105-2.67-2.244-3.501l34.971-60.572c0.918,0.441,1.942,0.696,3.029,0.696c2.38,0,4.48-1.19,5.746-3.004l30.285,17.492c-0.318,0.713-0.498,1.501-0.498,2.332c0,1.7,0.743,3.223,1.917,4.274C232.431,526.279,205.737,542.666,175.182,544.468z M264.042,450.159c0,15.2-3.613,29.57-10.018,42.305c-0.57-0.19-1.178-0.296-1.811-0.296c-1.908,0-3.594,0.934-4.638,2.366l-30.291-17.496c0.419-0.898,0.659-1.896,0.659-2.952c0-2.402-1.21-4.52-3.053-5.782l34.976-60.579c0.713,0.317,1.5,0.497,2.331,0.497c0.65,0,1.273-0.113,1.856-0.312C260.439,420.63,264.042,434.981,264.042,450.159z"/>
+              </g>
+            </svg>
+
+          </div>
+
+          <p class="hero-desc">
+            {{ env.clubDescription }}
+          </p>
+
+          <!-- CTA Button Mobile -->
+          <div class="hero-cta-mobile">
+            <button class="btn btn-primary btn-lg" (click)="openBooking()">
+              <i class="fas fa-calendar-check"></i>
+              Запись онлайн
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Promo Card + Form -->
+        <div class="hero-card">
+          <div class="promo-badge">
+            <i class="fas fa-gift"></i>
+            <span>Специальное предложение</span>
+          </div>
+
+          <h2 class="promo-title">{{ env.promoTitle }}</h2>
+          <p class="promo-subtitle">{{ env.promoSubtitle }}</p>
+
+          <!-- Form -->
+          <form class="hero-form" (ngSubmit)="submitForm()">
+            <div class="form-group">
+              <input
+                type="text"
+                placeholder="Ваше имя"
+                [(ngModel)]="formData.name"
+                name="name"
+                autocomplete="name"
+                required>
+            </div>
+            <div class="form-group">
+              <input
+                type="tel"
+                placeholder="+7 (___) ___-__-__"
+                [(ngModel)]="formData.phone"
+                (input)="onPhoneInput($event)"
+                name="phone"
+                autocomplete="tel"
+                maxlength="18"
+                required>
+            </div>
+            <div class="form-checkbox">
+              <label>
+                <input
+                  type="checkbox"
+                  [(ngModel)]="formData.agree"
+                  name="agree">
+                <span class="checkbox-custom"></span>
+                <span class="checkbox-text">
+                  Согласен на обработку
+                  <a href="#" (click)="$event.preventDefault()">персональных данных</a>
+                </span>
+              </label>
+            </div>
+            <button
+              class="btn btn-primary btn-lg submit-btn"
+              type="submit"
+              [disabled]="isSubmitting || !formData.name || !formData.phone || !formData.agree">
+              <ng-container *ngIf="!isSubmitting">
+                <i class="fas fa-paper-plane"></i>
+                Записаться бесплатно
+              </ng-container>
+              <ng-container *ngIf="isSubmitting">
+                <i class="fas fa-spinner fa-spin"></i>
+                Отправка...
+              </ng-container>
+            </button>
+          </form>
+
+          <!-- Messengers -->
+          <div class="hero-messengers">
+            <span>Свяжитесь с нами:</span>
+            <div class="messengers">
+              <a
+                [href]="'https://wa.me/' + env.whatsapp"
+                target="_blank"
+                rel="noopener"
+                class="messenger whatsapp"
+                title="WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+              </a>
+              <a
+                [href]="'https://t.me/' + env.telegram"
+                target="_blank"
+                rel="noopener"
+                class="messenger telegram"
+                title="Telegram">
+                <i class="fab fa-telegram"></i>
+              </a>
+              <a
+                [href]="'tel:' + env.phoneClean"
+                class="messenger phone"
+                title="Позвонить">
+                <i class="fas fa-phone"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide Navigation -->
+  <div class="slide-nav">
+    <button class="slide-arrow prev" (click)="prevSlide()" aria-label="Предыдущий слайд">
+      <i class="fas fa-chevron-left"></i>
+    </button>
+    <div class="slide-dots">
+      <button
+        *ngFor="let slide of slides; let i = index"
+        class="dot"
+        [class.active]="i === currentSlide"
+        (click)="goToSlide(i)"
+        [attr.aria-label]="'Слайд ' + (i + 1)">
+      </button>
+    </div>
+    <button class="slide-arrow next" (click)="nextSlide()" aria-label="Следующий слайд">
+      <i class="fas fa-chevron-right"></i>
+    </button>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="scroll-indicator">
+    <span>Листайте вниз</span>
+    <div class="scroll-line">
+      <div class="scroll-dot"></div>
+    </div>
+  </div>
+
+</section>
+
+
+
+<!--&lt;!&ndash; src/app/components/hero/hero.component.html &ndash;&gt;-->
+<!--<section class="hero" id="home">-->
+
+<!--  &lt;!&ndash; Slideshow Background &ndash;&gt;-->
+<!--  <div class="hero-slideshow">-->
+<!--    <div class="slide"-->
+<!--         *ngFor="let slide of slides; let i = index"-->
+<!--         [class.active]="i === currentSlide">-->
+<!--      <img [src]="slide.image" [alt]="slide.title">-->
+<!--    </div>-->
+<!--    <div class="hero-overlay"></div>-->
+<!--  </div>-->
+
+<!--  &lt;!&ndash; Slide Navigation &ndash;&gt;-->
+<!--  <div class="slide-nav">-->
+<!--    <button class="slide-arrow prev" (click)="prevSlide()">-->
+<!--      <i class="fas fa-chevron-left"></i>-->
+<!--    </button>-->
+<!--    <div class="slide-dots">-->
+<!--      <button *ngFor="let slide of slides; let i = index"-->
+<!--              class="dot"-->
+<!--              [class.active]="i === currentSlide"-->
+<!--              (click)="goToSlide(i)">-->
+<!--      </button>-->
+<!--    </div>-->
+<!--    <button class="slide-arrow next" (click)="nextSlide()">-->
+<!--      <i class="fas fa-chevron-right"></i>-->
+<!--    </button>-->
+<!--  </div>-->
+
+<!--  &lt;!&ndash; Content &ndash;&gt;-->
+<!--  <div class="hero-content">-->
+<!--    <div class="container">-->
+<!--      <div class="hero-grid">-->
+
+<!--        &lt;!&ndash; Left: Text &ndash;&gt;-->
+<!--        <div class="hero-text">-->
+<!--          <div class="hero-badge">-->
+<!--            <i class="fas fa-star"></i>-->
+<!--            <span>Фитнес нового поколения</span>-->
+<!--          </div>-->
+
+<!--          <h1 class="hero-title">-->
+<!--            <span class="line">BIO</span>-->
+<!--            <span class="line accent">МЕХАНИКА</span>-->
+<!--          </h1>-->
+
+<!--          <p class="hero-desc">-->
+<!--            {{ env.clubDescription }}-->
+<!--          </p>-->
+
+<!--          &lt;!&ndash; Stats &ndash;&gt;-->
+<!--          <div class="hero-stats">-->
+<!--            <div class="stat" *ngFor="let stat of stats">-->
+<!--              <span class="stat-value">{{ stat.value }}<span class="suffix">{{ stat.suffix }}</span></span>-->
+<!--              <span class="stat-label">{{ stat.label }}</span>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div>-->
+
+<!--        &lt;!&ndash; Right: Promo Card + Form &ndash;&gt;-->
+<!--        <div class="hero-card">-->
+<!--          <div class="promo-badge">-->
+<!--            <i class="fas fa-gift"></i>-->
+<!--            <span>Специальное предложение</span>-->
+<!--          </div>-->
+
+<!--          <h2 class="promo-title">{{ env.promoTitle }}</h2>-->
+<!--          <p class="promo-subtitle">{{ env.promoSubtitle }}</p>-->
+
+<!--          <div class="promo-features">-->
+<!--            <div class="promo-feature">-->
+<!--              <i class="fas fa-check"></i>-->
+<!--              <span>Полный доступ ко всем зонам</span>-->
+<!--            </div>-->
+<!--            <div class="promo-feature">-->
+<!--              <i class="fas fa-check"></i>-->
+<!--              <span>Персональная тренировка</span>-->
+<!--            </div>-->
+<!--            <div class="promo-feature">-->
+<!--              <i class="fas fa-check"></i>-->
+<!--              <span>Консультация тренера</span>-->
+<!--            </div>-->
+<!--          </div>-->
+
+<!--          <form class="hero-form" (ngSubmit)="submitForm()">-->
+<!--            <div class="form-group">-->
+<!--              <input-->
+<!--                type="text"-->
+<!--                placeholder="Ваше имя"-->
+<!--                [(ngModel)]="formData.name"-->
+<!--                name="name"-->
+<!--                required>-->
+<!--            </div>-->
+<!--            <div class="form-group">-->
+<!--              <input-->
+<!--                type="tel"-->
+<!--                placeholder="Номер телефона"-->
+<!--                [(ngModel)]="formData.phone"-->
+<!--                name="phone"-->
+<!--                required>-->
+<!--            </div>-->
+<!--            <div class="form-checkbox">-->
+<!--              <label>-->
+<!--                <input-->
+<!--                  type="checkbox"-->
+<!--                  [(ngModel)]="formData.agree"-->
+<!--                  name="agree">-->
+<!--                <span class="checkbox-custom"></span>-->
+<!--                <span class="checkbox-text">-->
+<!--                  Согласен на обработку-->
+<!--                  <a href="#">персональных данных</a>-->
+<!--                </span>-->
+<!--              </label>-->
+<!--            </div>-->
+<!--            <button class="btn btn-primary btn-lg" type="submit" style="width: 100%;">-->
+<!--              <i class="fas fa-calendar-check"></i>-->
+<!--              Записаться на гостевой визит-->
+<!--            </button>-->
+<!--          </form>-->
+
+<!--          <div class="hero-messengers">-->
+<!--            <span>Или свяжитесь с нами:</span>-->
+<!--            <div class="messengers">-->
+<!--              <a [href]="'https://wa.me/' + env.whatsapp" target="_blank" class="messenger whatsapp">-->
+<!--                <i class="fab fa-whatsapp"></i>-->
+<!--              </a>-->
+<!--              <a [href]="'https://t.me/' + env.telegram" target="_blank" class="messenger telegram">-->
+<!--                <i class="fab fa-telegram"></i>-->
+<!--              </a>-->
+<!--              <a [href]="'tel:' + env.phoneClean" class="messenger phone">-->
+<!--                <i class="fas fa-phone"></i>-->
+<!--              </a>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div>-->
+
+<!--      </div>-->
+<!--    </div>-->
+<!--  </div>-->
+
+<!--</section>-->

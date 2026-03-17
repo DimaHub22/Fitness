@@ -1,0 +1,70 @@
+<!-- src/app/components/trainers/trainers.component.html -->
+<section class="section" id="trainers">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="section-header center">
+      <div class="section-tag">
+        <i class="fas fa-users"></i>
+        <span>Наша команда</span>
+      </div>
+      <h2 class="section-title">
+        Лучшие <span class="accent">тренеры</span>
+      </h2>
+      <p class="section-subtitle">
+        Более 20 сертифицированных специалистов с многолетним опытом работы помогут вам достичь любых целей
+      </p>
+    </div>
+
+    <!-- Trainers Grid -->
+    <div class="trainers-grid">
+      <div class="trainer-card" *ngFor="let trainer of trainers">
+        <!-- Image -->
+        <div class="trainer-image">
+          <img [src]="trainer.image" [alt]="trainer.name" loading="lazy">
+          <div class="trainer-overlay">
+            <div class="trainer-social">
+              <a [href]="trainer.social.instagram" target="_blank">
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a [href]="trainer.social.vk" target="_blank">
+                <i class="fab fa-vk"></i>
+              </a>
+              <a [href]="trainer.social.telegram" target="_blank">
+                <i class="fab fa-telegram"></i>
+              </a>
+            </div>
+          </div>
+          <div class="trainer-experience">
+            <span>{{ trainer.experience }}</span>
+            <span>опыта</span>
+          </div>
+        </div>
+
+        <!-- Info -->
+        <div class="trainer-info">
+          <h3 class="trainer-name">{{ trainer.name }}</h3>
+          <span class="trainer-role">{{ trainer.role }}</span>
+          <p class="trainer-spec">{{ trainer.specialization }}</p>
+
+          <!-- Achievements -->
+          <div class="trainer-achievements">
+            <span *ngFor="let achievement of trainer.achievements" class="achievement-tag">
+              {{ achievement }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="trainers-cta">
+      <p>Не можете выбрать тренера? Мы поможем подобрать специалиста под ваши цели</p>
+      <button class="btn btn-primary">
+        <i class="fas fa-phone"></i>
+        Получить консультацию
+      </button>
+    </div>
+
+  </div>
+</section>

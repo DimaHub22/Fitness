@@ -1,0 +1,186 @@
+// src/app/components/trainers/trainers.component.scss
+
+.trainers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+
+  @media (max-width: 1200px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+}
+
+.trainer-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: var(--transition);
+
+  &:hover {
+    border-color: var(--accent-border);
+    transform: translateY(-8px);
+
+    .trainer-image img {
+      transform: scale(1.05);
+    }
+
+    .trainer-overlay {
+      opacity: 1;
+    }
+
+    .trainer-social {
+      transform: translateY(0);
+    }
+  }
+}
+
+.trainer-image {
+  position: relative;
+  height: 280px;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.6s ease;
+  }
+}
+
+.trainer-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 60px 20px 20px;
+  background: linear-gradient(transparent, rgba(15, 15, 15, 0.9));
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.trainer-social {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  transform: translateY(20px);
+  transition: var(--transition);
+
+  a {
+    width: 40px;
+    height: 40px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-dark);
+    font-size: 16px;
+    transition: var(--transition-fast);
+
+    &:hover {
+      transform: scale(1.1);
+      background: var(--accent-hover);
+    }
+  }
+}
+
+.trainer-experience {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--accent);
+  border-radius: var(--radius-md);
+
+  span:first-child {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--text-dark);
+    line-height: 1;
+  }
+
+  span:last-child {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-dark);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+}
+
+.trainer-info {
+  padding: 24px;
+  text-align: center;
+}
+
+.trainer-name {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.trainer-role {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.trainer-spec {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.trainer-achievements {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.achievement-tag {
+  padding: 5px 12px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-full);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+// CTA
+.trainers-cta {
+  text-align: center;
+  margin-top: 60px;
+  padding: 40px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+
+  p {
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+  }
+}

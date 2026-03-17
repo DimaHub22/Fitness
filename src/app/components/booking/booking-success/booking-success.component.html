@@ -1,0 +1,138 @@
+<div class="success-container">
+  <!-- Анимированная иконка -->
+  <div class="success-icon">
+    <div class="success-circle">
+      <i class="fas fa-check"></i>
+    </div>
+    <div class="success-rings">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+  <h2 class="success-title">Запись подтверждена!</h2>
+  <p class="success-subtitle">
+    Мы отправили SMS с подтверждением на ваш номер телефона
+  </p>
+
+  <!-- Код бронирования -->
+  <div class="confirmation-code">
+    <span class="code-label">Код бронирования</span>
+    <span class="code-value">{{ booking.confirmationCode }}</span>
+  </div>
+
+  <!-- Детали записи -->
+  <div class="booking-details">
+    <div class="detail-card">
+      <div class="detail-row">
+        <div class="detail-icon">
+          <img [src]="trainer.photo" [alt]="trainer.name">
+        </div>
+        <div class="detail-content">
+          <span class="detail-label">Тренер</span>
+          <span class="detail-value">{{ trainer.name }}</span>
+        </div>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-icon">
+          <i class="fas fa-dumbbell"></i>
+        </div>
+        <div class="detail-content">
+          <span class="detail-label">Услуга</span>
+          <span class="detail-value">{{ service.name }}</span>
+        </div>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-icon">
+          <i class="fas fa-calendar"></i>
+        </div>
+        <div class="detail-content">
+          <span class="detail-label">Дата</span>
+          <span class="detail-value">{{ formatDate(booking.bookingData.date) }}</span>
+        </div>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-icon">
+          <i class="fas fa-clock"></i>
+        </div>
+        <div class="detail-content">
+          <span class="detail-label">Время</span>
+          <span class="detail-value">{{ booking.bookingData.time }} ({{ service.duration }} мин)</span>
+        </div>
+      </div>
+
+      <div class="detail-row price-row">
+        <div class="detail-content">
+          <span class="detail-label">К оплате</span>
+          <span class="detail-value price">
+                <ng-container *ngIf="service.price > 0">
+                  {{ service.price | number }} ₽
+                </ng-container>
+                <ng-container *ngIf="service.price === 0">
+                  <span class="free-badge">Бесплатно</span>
+                </ng-container>
+              </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Уведомления -->
+  <div class="notifications-info">
+    <h4>
+      <i class="fas fa-bell"></i>
+      Мы напомним вам о тренировке
+    </h4>
+    <div class="notification-list">
+      <div class="notification-item">
+        <i class="fas fa-comment-sms"></i>
+        <span>SMS за 24 часа</span>
+      </div>
+      <div class="notification-item">
+        <i class="fas fa-comment-sms"></i>
+        <span>SMS за 2 часа</span>
+      </div>
+      <div class="notification-item">
+        <i class="fas fa-envelope"></i>
+        <span>Email с деталями</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Добавить в календарь -->
+  <div class="calendar-actions">
+    <button class="calendar-btn google" (click)="addToGoogleCalendar()">
+      <i class="fab fa-google"></i>
+      Google Calendar
+    </button>
+    <button class="calendar-btn apple" (click)="downloadICS()">
+      <i class="fab fa-apple"></i>
+      Apple Calendar
+    </button>
+  </div>
+
+  <!-- Контакты -->
+  <div class="contact-info">
+    <p>Нужно перенести или отменить запись?</p>
+    <div class="contact-buttons">
+      <a [href]="'tel:' + phoneClean" class="contact-btn phone">
+        <i class="fas fa-phone"></i>
+        {{ phone }}
+      </a>
+      <a [href]="'https://wa.me/' + whatsapp" target="_blank" class="contact-btn whatsapp">
+        <i class="fab fa-whatsapp"></i>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <!-- Кнопка закрытия -->
+  <button class="btn btn-primary btn-lg close-btn" (click)="closeModal()">
+    <i class="fas fa-check"></i>
+    Отлично, понятно!
+  </button>
+</div>

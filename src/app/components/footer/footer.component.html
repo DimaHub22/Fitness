@@ -1,0 +1,116 @@
+<!-- src/app/components/footer/footer.component.html -->
+<footer class="footer" id="contacts">
+
+  <!-- Main Footer -->
+  <div class="footer-main">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand Column -->
+        <div class="footer-brand">
+          <a class="footer-logo">
+            <div class="logo-icon">
+              <span>B</span>
+            </div>
+            <div class="logo-text">
+              <span class="logo-name">BIO<span class="accent">МЕХАНИКА</span></span>
+              <span class="logo-tagline">Фитнес нового поколения</span>
+            </div>
+          </a>
+          <p class="footer-desc">
+            {{ env.clubDescription }}. Присоединяйтесь к нам и измените свою жизнь к лучшему.
+          </p>
+
+          <!-- Social Links -->
+          <div class="footer-social">
+            <a [href]="env.social.instagram" target="_blank" title="Instagram">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a [href]="env.social.vk" target="_blank" title="ВКонтакте">
+              <i class="fab fa-vk"></i>
+            </a>
+            <a [href]="env.social.youtube" target="_blank" title="YouTube">
+              <i class="fab fa-youtube"></i>
+            </a>
+            <a [href]="env.social.telegram" target="_blank" title="Telegram">
+              <i class="fab fa-telegram"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-column">
+          <h4 class="footer-title">Навигация</h4>
+          <ul class="footer-links">
+            <li *ngFor="let link of quickLinks">
+              <a (click)="scrollTo(link.id)">{{ link.label }}</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Services -->
+        <div class="footer-column">
+          <h4 class="footer-title">Услуги</h4>
+          <ul class="footer-links">
+            <li *ngFor="let service of services">
+              <a (click)="scrollTo('services')">{{ service }}</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="footer-column">
+          <h4 class="footer-title">Контакты</h4>
+          <div class="footer-contact">
+            <div class="contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <div>
+                <span>{{ env.address }}</span>
+                <span class="small">{{ env.metro }}</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-phone"></i>
+              <a [href]="'tel:' + env.phoneClean">{{ env.phone }}</a>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-envelope"></i>
+              <a [href]="'mailto:' + env.email">{{ env.email }}</a>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-clock"></i>
+              <div>
+                <span>Пн-Пт: {{ env.workingHours.weekdays }}</span>
+                <span>Сб-Вс: {{ env.workingHours.weekends }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Map Button -->
+          <a href="https://yandex.ru/maps" target="_blank" class="map-btn">
+            <i class="fas fa-location-arrow"></i>
+            Построить маршрут
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Bottom -->
+  <div class="footer-bottom">
+    <div class="container">
+      <div class="footer-bottom-content">
+        <p class="copyright">
+          © {{ currentYear }} <span>BIOМЕХАНИКА</span>. Все права защищены.
+        </p>
+        <div class="footer-bottom-links">
+          <a href="#">Политика конфиденциальности</a>
+          <a href="#">Пользовательское соглашение</a>
+          <a href="#">Карта сайта</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</footer>

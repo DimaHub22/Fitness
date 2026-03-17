@@ -1,0 +1,145 @@
+<!-- src/app/components/pricing/pricing.component.html -->
+<section class="section section-dark" id="pricing">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="section-header center">
+      <div class="section-tag">
+        <i class="fas fa-tag"></i>
+        <span>Абонементы</span>
+      </div>
+      <h2 class="section-title">
+        Выберите свой <span class="accent">тариф</span>
+      </h2>
+      <p class="section-subtitle">
+        Гибкие условия и прозрачные цены. Оплачивайте только то, что вам нужно.
+      </p>
+
+      <!-- Period Toggle -->
+      <div class="period-toggle">
+        <button
+          class="period-btn"
+          [class.active]="selectedPeriod === 'monthly'"
+          (click)="selectPeriod('monthly')">
+          Ежемесячно
+        </button>
+        <button
+          class="period-btn"
+          [class.active]="selectedPeriod === 'annual'"
+          (click)="selectPeriod('annual')">
+          Годовой
+          <span class="discount-badge">-25%</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Monthly Plans -->
+    <div class="pricing-grid" *ngIf="selectedPeriod === 'monthly'">
+      <div
+        class="pricing-card"
+        *ngFor="let plan of plans"
+        [class.popular]="plan.popular">
+
+        <!-- Popular Badge -->
+        <div class="popular-badge" *ngIf="plan.popular">
+          <i class="fas fa-star"></i>
+          Популярный
+        </div>
+
+        <!-- Header -->
+        <div class="pricing-header">
+          <h3 class="pricing-name">{{ plan.name }}</h3>
+          <p class="pricing-desc">{{ plan.description }}</p>
+        </div>
+
+        <!-- Price -->
+        <div class="pricing-price">
+          <span class="price-amount">{{ plan.price }}</span>
+          <span class="price-currency">₽</span>
+          <span class="price-period">/{{ plan.period }}</span>
+        </div>
+
+        <!-- Features -->
+        <ul class="pricing-features">
+          <li *ngFor="let feature of plan.features" [class.included]="feature.included">
+            <i [class]="feature.included ? 'fas fa-check' : 'fas fa-times'"></i>
+            <span>{{ feature.text }}</span>
+          </li>
+        </ul>
+
+        <!-- CTA -->
+        <button
+          class="btn"
+          [class.btn-primary]="plan.popular"
+          [class.btn-outline-accent]="!plan.popular"
+          (click)="openBooking(plan.name)">
+          Оформить абонемент
+        </button>
+      </div>
+    </div>
+
+    <!-- Annual Plans -->
+    <div class="pricing-grid annual" *ngIf="selectedPeriod === 'annual'">
+      <div class="pricing-card annual-card" *ngFor="let plan of annualPlans; let i = index">
+        <!-- Discount Badge -->
+        <div class="discount-tag">{{ plan.discount }}</div>
+
+        <!-- Header -->
+        <div class="pricing-header">
+          <h3 class="pricing-name">{{ plan.name }}</h3>
+        </div>
+
+        <!-- Price -->
+        <div class="pricing-price">
+          <span class="old-price">{{ plan.oldPrice }} ₽</span>
+          <div class="new-price">
+            <span class="price-amount">{{ plan.price }}</span>
+            <span class="price-currency">₽</span>
+            <span class="price-period">/{{ plan.period }}</span>
+          </div>
+        </div>
+
+        <!-- Features from monthly -->
+        <ul class="pricing-features">
+          <li *ngFor="let feature of plans[i].features" [class.included]="feature.included">
+            <i [class]="feature.included ? 'fas fa-check' : 'fas fa-times'"></i>
+            <span>{{ feature.text }}</span>
+          </li>
+        </ul>
+
+        <!-- CTA -->
+
+
+        <button class="btn btn-primary" (click)="openBooking(plan.name)">
+          Оформить абонемент
+        </button>
+      </div>
+    </div>
+
+    <!-- Additional Info -->
+    <div class="pricing-info">
+      <div class="info-card">
+        <i class="fas fa-gift"></i>
+        <div>
+          <h4>Первое посещение бесплатно</h4>
+          <p>Познакомьтесь с клубом без обязательств</p>
+        </div>
+      </div>
+      <div class="info-card">
+        <i class="fas fa-credit-card"></i>
+        <div>
+          <h4>Рассрочка 0%</h4>
+          <p>Оплата частями без переплат</p>
+        </div>
+      </div>
+      <div class="info-card">
+        <i class="fas fa-sync-alt"></i>
+        <div>
+          <h4>Возврат средств</h4>
+          <p>Вернём деньги за неиспользованный период</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

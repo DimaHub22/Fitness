@@ -1,0 +1,68 @@
+<!-- src/app/components/tour3d/tour3d.component.html -->
+<section class="section" id="tour">
+  <div class="container">
+    <div class="tour-grid">
+
+      <!-- Left: Content -->
+      <div class="tour-content">
+        <div class="section-tag">
+          <i class="fas fa-vr-cardboard"></i>
+          <span>Виртуальный тур</span>
+        </div>
+        <h2 class="section-title">
+          Посмотрите клуб <span class="accent">изнутри</span>
+        </h2>
+        <p class="section-subtitle">
+          Совершите виртуальный 3D-тур по клубу BIOМЕХАНИКА, не выходя из дома.
+          Оцените масштаб, качество оборудования и атмосферу.
+        </p>
+
+        <!-- Zones Grid -->
+        <div class="tour-zones">
+          <div class="zone-card" *ngFor="let zone of zones">
+            <div class="zone-icon">
+              <i [class]="zone.icon"></i>
+            </div>
+            <div class="zone-info">
+              <span class="zone-title">{{ zone.title }}</span>
+              <span class="zone-area">{{ zone.area }}</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-lg" (click)="openTour()">
+          <i class="fas fa-play"></i>
+          Начать 3D-тур
+        </button>
+      </div>
+
+      <!-- Right: Preview -->
+      <div class="tour-preview">
+        <div class="preview-card" (click)="openTour()">
+          <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&q=80" alt="3D Tour">
+          <div class="preview-overlay">
+            <div class="play-button">
+              <i class="fas fa-play"></i>
+            </div>
+            <span>Нажмите для просмотра</span>
+          </div>
+          <div class="preview-badge">
+            <i class="fas fa-expand-arrows-alt"></i>
+            <span>600 м² площадь</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Tour Modal -->
+<div class="tour-modal" *ngIf="tourActive" (click)="closeTour()">
+  <div class="tour-modal-content" (click)="$event.stopPropagation()">
+    <button class="tour-close" (click)="closeTour()">
+      <i class="fas fa-times"></i>
+    </button>
+    <iframe [src]="safeUrl" allowfullscreen></iframe>
+  </div>
+</div>

@@ -1,0 +1,412 @@
+<!-- src/app/components/booking/booking-modal/booking-modal.component.html -->
+<div class="booking-overlay" *ngIf="isOpen" (click)="close()" [@fadeIn]>
+  <div class="booking-modal" (click)="$event.stopPropagation()">
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- HEADER -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <div class="modal-header">
+      <div class="header-content">
+        <h2 class="modal-title">
+          <i class="fas fa-calendar-check"></i>
+          Онлайн-запись
+        </h2>
+        <p class="modal-subtitle" *ngIf="currentStep !== 'success'">
+          Выберите тренера, услугу и удобное время
+        </p>
+      </div>
+      <button class="modal-close" (click)="close()" title="Закрыть">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- PROGRESS STEPS -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <div class="booking-steps" *ngIf="currentStep !== 'success'">
+      <div
+        class="step"
+        *ngFor="let step of steps; let i = index"
+        [class.active]="isStepActive(step.key)"
+        [class.completed]="isStepCompleted(step.key)"
+        [class.accessible]="isStepAccessible(step.key)"
+        (click)="goToStep(step.key)">
+        <div class="step-number">
+          <i *ngIf="isStepCompleted(step.key)" class="fas fa-check"></i>
+          <span *ngIf="!isStepCompleted(step.key)">{{ i + 1 }}</span>
+        </div>
+        <span class="step-label">{{ step.label }}</span>
+        <div class="step-connector" *ngIf="i < steps.length - 1"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- CONTENT -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <div class="modal-content">
+
+      <!-- Error Message -->
+      <div class="error-message" *ngIf="error" [@fadeIn]>
+        <i class="fas fa-exclamation-circle"></i>
+        <span>{{ error }}</span>
+        <button class="error-close" (click)="clearError()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <!-- Loading Overlay -->
+      <div class="loading-overlay" *ngIf="isLoading">
+        <div class="loading-spinner">
+          <div class="spinner"></div>
+          <span>Загрузка...</span>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <!-- STEP 1: ВЫБОР ТРЕНЕРА -->
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <div class="step-content" *ngIf="currentStep === 'trainer'" [@fadeSlide]>
+        <div class="step-header">
+          <h3 class="step-title">Выберите тренера</h3>
+          <p class="step-desc">Наши лучшие специалисты готовы помочь вам достичь целей</p>
+        </div>
+
+        <div class="trainers-grid">
+          <div
+            class="trainer-card"
+            *ngFor="let trainer of trainers"
+            [class.selected]="selectedTrainer?.id === trainer.id"
+            (click)="selectTrainer(trainer)">
+
+            <div class="trainer-photo">
+              <img [src]="trainer.photo" [alt]="trainer.name" loading="lazy">
+              <div class="trainer-rating">
+                <i class="fas fa-star"></i>
+                <span>{{ trainer.rating }}</span>
+              </div>
+            </div>
+
+            <div class="trainer-info">
+              <h4 class="trainer-name">{{ trainer.name }}</h4>
+              <span class="trainer-role">{{ trainer.role }}</span>
+
+              <div class="trainer-specializations">
+                <span *ngFor="let spec of trainer.specialization.slice(0, 2)" class="spec-tag">
+                  {{ spec }}
+                </span>
+                <span *ngIf="trainer.specialization.length > 2" class="spec-more">
+                  +{{ trainer.specialization.length - 2 }}
+                </span>
+              </div>
+
+              <div class="trainer-meta">
+                <span class="trainer-exp">
+                  <i class="fas fa-award"></i>
+                  {{ trainer.experience }}
+                </span>
+                <span class="trainer-reviews">
+                  <i class="fas fa-comment"></i>
+                  {{ trainer.reviewsCount }} отзывов
+                </span>
+              </div>
+            </div>
+
+            <div class="trainer-select">
+              <i class="fas fa-check"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <!-- STEP 2: ВЫБОР УСЛУГИ -->
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <div class="step-content" *ngIf="currentStep === 'service'" [@fadeSlide]>
+        <button class="back-btn" (click)="goBack()">
+          <i class="fas fa-arrow-left"></i>
+          <span>Назад к тренерам</span>
+        </button>
+
+        <div class="step-header">
+          <h3 class="step-title">Выберите услугу</h3>
+          <p class="step-desc">
+            Тренировка с <strong>{{ selectedTrainer?.name }}</strong>
+          </p>
+        </div>
+
+        <div class="services-list">
+          <div
+            class="service-card"
+            *ngFor="let service of services"
+            [class.selected]="selectedService?.id === service.id"
+            [class.free]="service.price === 0"
+            (click)="selectService(service)">
+
+            <div class="service-icon">
+              <i [class]="service.icon"></i>
+            </div>
+
+            <div class="service-info">
+              <div class="service-header">
+                <h4 class="service-name">{{ service.name }}</h4>
+                <div class="service-badges" *ngIf="service.price === 0">
+                  <span class="free-badge">Бесплатно</span>
+                </div>
+              </div>
+              <p class="service-desc">{{ service.description }}</p>
+              <div class="service-meta">
+                <span class="service-duration">
+                  <i class="fas fa-clock"></i>
+                  {{ service.duration }} минут
+                </span>
+              </div>
+            </div>
+
+            <div class="service-price" *ngIf="service.price > 0">
+              <span class="price-value">{{ service.price | number }}</span>
+              <span class="price-currency">₽</span>
+            </div>
+
+            <div class="service-select">
+              <i class="fas fa-check"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <!-- STEP 3: ВЫБОР ДАТЫ И ВРЕМЕНИ -->
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <div class="step-content" *ngIf="currentStep === 'datetime'" [@fadeSlide]>
+        <button class="back-btn" (click)="goBack()">
+          <i class="fas fa-arrow-left"></i>
+          <span>Назад к услугам</span>
+        </button>
+
+        <div class="step-header">
+          <h3 class="step-title">Выберите дату и время</h3>
+          <p class="step-desc">
+            {{ selectedService?.name }} · {{ selectedService?.duration }} минут
+          </p>
+        </div>
+
+        <div class="datetime-grid">
+          <!-- Календарь -->
+          <div class="calendar-section">
+            <app-booking-calendar
+              [trainerId]="selectedTrainer!.id"
+              [selectedDate]="selectedDate"
+              (dateSelected)="onDateSelected($event)">
+            </app-booking-calendar>
+          </div>
+
+          <!-- Слоты времени -->
+          <div class="slots-section">
+            <ng-container *ngIf="selectedDate">
+              <app-booking-slots
+                [slots]="timeSlots"
+                [selectedTime]="selectedTime"
+                [selectedDate]="selectedDate"
+                [duration]="selectedService!.duration"
+                (timeSelected)="onTimeSelected($event)">
+              </app-booking-slots>
+            </ng-container>
+
+            <div class="no-date-selected" *ngIf="!selectedDate">
+              <div class="no-date-icon">
+                <i class="fas fa-calendar-alt"></i>
+              </div>
+              <h4>Выберите дату</h4>
+              <p>Выберите удобную дату в календаре слева, чтобы увидеть доступное время</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <!-- STEP 4: КОНТАКТНЫЕ ДАННЫЕ -->
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <div class="step-content" *ngIf="currentStep === 'form'" [@fadeSlide]>
+        <button class="back-btn" (click)="goBack()">
+          <i class="fas fa-arrow-left"></i>
+          <span>Назад к выбору времени</span>
+        </button>
+
+        <div class="step-header">
+          <h3 class="step-title">Ваши контактные данные</h3>
+          <p class="step-desc">Заполните форму для подтверждения записи</p>
+        </div>
+
+        <div class="form-layout">
+          <!-- Сводка записи -->
+          <div class="booking-summary">
+            <h4 class="summary-title">
+              <i class="fas fa-clipboard-list"></i>
+              Детали записи
+            </h4>
+
+            <div class="summary-card">
+              <div class="summary-row">
+                <div class="summary-avatar">
+                  <img [src]="selectedTrainer!.photo" [alt]="selectedTrainer!.name">
+                </div>
+                <div class="summary-content">
+                  <span class="summary-label">Тренер</span>
+                  <span class="summary-value">{{ selectedTrainer!.name }}</span>
+                </div>
+              </div>
+
+              <div class="summary-row">
+                <div class="summary-icon">
+                  <i class="fas fa-dumbbell"></i>
+                </div>
+                <div class="summary-content">
+                  <span class="summary-label">Услуга</span>
+                  <span class="summary-value">{{ selectedService!.name }}</span>
+                </div>
+              </div>
+
+              <div class="summary-row">
+                <div class="summary-icon">
+                  <i class="fas fa-calendar"></i>
+                </div>
+                <div class="summary-content">
+                  <span class="summary-label">Дата</span>
+                  <span class="summary-value">{{ formatDateFull(selectedDate) }}</span>
+                </div>
+              </div>
+
+              <div class="summary-row">
+                <div class="summary-icon">
+                  <i class="fas fa-clock"></i>
+                </div>
+                <div class="summary-content">
+                  <span class="summary-label">Время</span>
+                  <span class="summary-value">{{ selectedTime }} ({{ selectedService!.duration }} мин)</span>
+                </div>
+              </div>
+
+              <div class="summary-price">
+                <span class="price-label">К оплате:</span>
+                <span class="price-value" *ngIf="selectedService!.price > 0">
+                  {{ selectedService!.price | number }} ₽
+                </span>
+                <span class="price-free" *ngIf="selectedService!.price === 0">
+                  Бесплатно
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Форма -->
+          <div class="contact-form">
+            <div class="form-group">
+              <label for="name">
+                <i class="fas fa-user"></i>
+                Ваше имя <span class="required">*</span>
+              </label>
+              <input
+                type="text"
+                id="name"
+                [(ngModel)]="clientForm.name"
+                placeholder="Введите ваше имя"
+                autocomplete="name"
+                maxlength="50">
+            </div>
+
+            <div class="form-group">
+              <label for="phone">
+                <i class="fas fa-phone"></i>
+                Телефон <span class="required">*</span>
+              </label>
+              <input
+                type="tel"
+                id="phone"
+                [(ngModel)]="clientForm.phone"
+                (input)="onPhoneInput($event)"
+                placeholder="+7 (___) ___-__-__"
+                autocomplete="tel"
+                maxlength="18">
+            </div>
+
+            <div class="form-group">
+              <label for="email">
+                <i class="fas fa-envelope"></i>
+                Email <span class="optional">(необязательно)</span>
+              </label>
+              <input
+                type="email"
+                id="email"
+                [(ngModel)]="clientForm.email"
+                placeholder="email@example.com"
+                autocomplete="email">
+            </div>
+
+            <div class="form-group">
+              <label for="message">
+                <i class="fas fa-comment"></i>
+                Комментарий <span class="optional">(необязательно)</span>
+              </label>
+              <textarea
+                id="message"
+                [(ngModel)]="clientForm.message"
+                placeholder="Особые пожелания или вопросы..."
+                rows="3"
+                maxlength="500">
+              </textarea>
+            </div>
+
+            <div class="form-checkbox">
+              <label>
+                <input
+                  type="checkbox"
+                  [(ngModel)]="clientForm.agree">
+                <span class="checkbox-custom">
+                  <i class="fas fa-check"></i>
+                </span>
+                <span class="checkbox-text">
+                  Я согласен на обработку
+                  <a href="#" (click)="$event.preventDefault()">персональных данных</a>
+                  и принимаю условия
+                  <a href="#" (click)="$event.preventDefault()">политики конфиденциальности</a>
+                </span>
+              </label>
+            </div>
+
+            <button
+              type="button"
+              class="btn btn-primary btn-lg submit-btn"
+              (click)="submitBooking()"
+              [disabled]="isLoading">
+              <ng-container *ngIf="!isLoading">
+                <i class="fas fa-check-circle"></i>
+                Подтвердить запись
+              </ng-container>
+              <ng-container *ngIf="isLoading">
+                <i class="fas fa-spinner fa-spin"></i>
+                Записываем...
+              </ng-container>
+            </button>
+
+            <p class="form-note">
+              <i class="fas fa-shield-alt"></i>
+              Ваши данные защищены и не будут переданы третьим лицам
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <!-- STEP 5: УСПЕШНАЯ ЗАПИСЬ -->
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <app-booking-success
+        *ngIf="currentStep === 'success'"
+        [booking]="createdBooking!"
+        [trainer]="selectedTrainer!"
+        [service]="selectedService!"
+        (close)="close()">
+      </app-booking-success>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,306 @@
+// src/app/components/pricing/pricing.component.scss
+
+// Period Toggle
+.period-toggle {
+  display: inline-flex;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  padding: 6px;
+  margin-top: 30px;
+}
+
+.period-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition);
+
+  &:hover {
+    color: var(--white);
+  }
+
+  &.active {
+    background: var(--accent);
+    color: var(--text-dark);
+
+    .discount-badge {
+      background: var(--text-dark);
+      color: var(--accent);
+    }
+  }
+}
+
+.discount-badge {
+  padding: 4px 10px;
+  background: var(--accent);
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+// Pricing Grid
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 50px;
+
+  @media (max-width: 1000px) {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+// Pricing Card
+.pricing-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
+  padding: 40px 32px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+
+  &:hover {
+    border-color: var(--accent-border);
+    transform: translateY(-8px);
+  }
+
+  &.popular {
+    border-color: var(--accent);
+    background: linear-gradient(180deg, var(--bg-card) 0%, rgba(196, 242, 42, 0.03) 100%);
+    transform: scale(1.05);
+
+    @media (max-width: 1000px) {
+      transform: scale(1);
+    }
+
+    &:hover {
+      transform: scale(1.05) translateY(-8px);
+
+      @media (max-width: 1000px) {
+        transform: translateY(-8px);
+      }
+    }
+  }
+}
+
+.popular-badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  background: var(--accent);
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-dark);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  white-space: nowrap;
+
+  i {
+    font-size: 10px;
+  }
+}
+
+.pricing-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.pricing-name {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.pricing-desc {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.pricing-price {
+  text-align: center;
+  margin-bottom: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+.price-amount {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--white);
+}
+
+.price-currency {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.price-period {
+  font-size: 16px;
+  color: var(--text-muted);
+}
+
+.old-price {
+  display: block;
+  font-size: 18px;
+  color: var(--text-muted);
+  text-decoration: line-through;
+  margin-bottom: 8px;
+}
+
+.new-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+}
+
+// Features
+.pricing-features {
+  flex: 1;
+  margin-bottom: 32px;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border-light);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    i {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      border-radius: 50%;
+    }
+
+    span {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    &.included {
+      i {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      span {
+        color: var(--text-secondary);
+      }
+    }
+
+    &:not(.included) {
+      i {
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text-muted);
+      }
+    }
+  }
+}
+
+// Discount Tag (Annual)
+.discount-tag {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 8px 16px;
+  background: var(--accent);
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+// Annual Card
+.annual-card {
+  border-color: var(--accent-border);
+}
+
+// CTA Button
+.pricing-card .btn {
+  width: 100%;
+}
+
+// Additional Info
+.pricing-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 60px;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.info-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  transition: var(--transition);
+
+  &:hover {
+    border-color: var(--accent-border);
+  }
+
+  i {
+    width: 56px;
+    height: 56px;
+    background: var(--accent-soft);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  p {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+}

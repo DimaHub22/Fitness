@@ -1,0 +1,84 @@
+<!-- src/app/components/cta/cta.component.html -->
+<section class="cta" id="started">
+  <div class="cta-bg">
+    <img src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?w=1920&q=85" alt="Fitness">
+    <div class="cta-overlay"></div>
+  </div>
+
+  <div class="container">
+    <div class="cta-grid">
+
+      <!-- Left: Content -->
+      <div class="cta-content">
+        <div class="section-tag">
+          <span>Get Started Today</span>
+        </div>
+        <h2 class="cta-title">
+          Ready to Start Your<br>
+          <em>Fitness Journey?</em>
+        </h2>
+        <p class="cta-desc">
+          Join FiTusion today and get your first week free! Our expert trainers
+          are ready to help you achieve your fitness goals.
+        </p>
+
+        <div class="cta-features">
+          <div class="cta-feature">
+            <i class="fas fa-check-circle"></i>
+            <span>Free first week trial</span>
+          </div>
+          <div class="cta-feature">
+            <i class="fas fa-check-circle"></i>
+            <span>No commitment required</span>
+          </div>
+          <div class="cta-feature">
+            <i class="fas fa-check-circle"></i>
+            <span>Personal trainer consultation</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Form -->
+      <div class="cta-form-card">
+        <h3 class="form-title">Start Your Free Trial</h3>
+        <p class="form-subtitle">Fill out the form below and we'll contact you shortly</p>
+
+        <form class="cta-form" (ngSubmit)="submitForm()">
+          <div class="form-group">
+            <input
+              type="text"
+              placeholder="Your Name"
+              [(ngModel)]="formData.name"
+              name="name"
+              required>
+          </div>
+          <div class="form-group">
+            <input
+              type="email"
+              placeholder="Email Address"
+              [(ngModel)]="formData.email"
+              name="email">
+          </div>
+          <div class="form-group">
+            <input
+              type="tel"
+              placeholder="Phone Number"
+              [(ngModel)]="formData.phone"
+              name="phone"
+              required>
+          </div>
+          <button class="btn btn-primary btn-full" type="submit">
+            Get Started Now
+            <i class="fas fa-arrow-right"></i>
+          </button>
+        </form>
+
+        <p class="form-note">
+          <i class="fas fa-lock"></i>
+          Your information is secure and will never be shared.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
